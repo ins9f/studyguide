@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Study Timeline</title>
+<meta name="description" content="KUHS Physiology Paper 2 night-study timeline">
+<meta name="theme-color" content="#0a0d18">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
+<link rel="apple-touch-icon" sizes="167x167" href="icons/icon-167.png">
+<link rel="apple-touch-icon" sizes="152x152" href="icons/icon-152.png">
+<link rel="apple-touch-icon" sizes="120x120" href="icons/icon-120.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Study Timeline">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-deep:#0a0d18;
+    --bg-panel:#11152a;
+    --bg-card:#161b35;
+    --bg-card-hover:#1c2240;
+    --line:#262c4a;
+    --line-soft:#1d2240;
+    --text-main:#e8e6e0;
+    --text-soft:#a8a8bd;
+    --text-faint:#6b6c87;
+
+    --c-study:#d9a567;
+    --c-study-bg:#2a2316;
+    --c-study-border:#5a4625;
+
+    --c-sleep:#5b7fa6;
+    --c-sleep-bg:#161e2c;
+    --c-sleep-border:#2e4a68;
+
+    --c-prayer:#7fa68c;
+    --c-prayer-bg:#15201c;
+    --c-prayer-border:#2e4a3c;
+
+    --c-meal:#c98b8b;
+    --c-meal-bg:#241818;
+    --c-meal-border:#4a2e2e;
+
+    --c-revision:#b08fd6;
+    --c-revision-bg:#211a2c;
+    --c-revision-border:#42305c;
+
+    --c-buffer:#7fb8c4;
+    --c-buffer-bg:#16242a;
+    --c-buffer-border:#2c4852;
+
+    --c-micro:#54566e;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg-deep);
+    color:var(--text-main);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    min-height:100vh;
+    position:relative;
+    overflow-x:hidden;
+    padding-top:env(safe-area-inset-top);
+    padding-bottom:env(safe-area-inset-bottom);
+    padding-left:env(safe-area-inset-left);
+    padding-right:env(safe-area-inset-right);
+  }
+
+  /* starfield */
+  #stars{
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+  }
+  .star{
+    position:absolute; background:#fff; border-radius:50%;
+    animation:twinkle 4s ease-in-out infinite;
+  }
+  @keyframes twinkle{
+    0%,100%{opacity:.15;}
+    50%{opacity:.9;}
+  }
+
+  /* moon */
+  #moon-wrap{
+    position:fixed;
+    top:calc(36px + env(safe-area-inset-top));
+    right:calc(48px + env(safe-area-inset-right));
+    z-index:1; width:84px; height:84px;
+    filter: drop-shadow(0 0 22px rgba(217,196,140,0.25));
+  }
+  #moon-wrap svg{width:100%; height:100%;}
+
+  .container{
+    position:relative; z-index:2;
+    max-width:920px; margin:0 auto; padding:64px 28px 120px;
+  }
+
+  header.hero{
+    text-align:center; margin-bottom:8px;
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px; letter-spacing:.18em; text-transform:uppercase;
+    color:var(--text-faint); margin:0 0 18px;
+  }
+  h1.title{
+    font-family:'Lora', serif;
+    font-weight:600;
+    font-size:46px;
+    letter-spacing:-0.01em;
+    margin:0 0 10px;
+    background:linear-gradient(180deg, #f3eee0 0%, #c9c2a8 100%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
+  }
+  .tagline{
+    font-family:'Lora', serif;
+    font-style:italic;
+    font-weight:500;
+    font-size:17px;
+    color:var(--text-soft);
+    margin:0 0 36px;
+  }
+
+  .meta-bar{
+    display:flex; justify-content:center; gap:28px; flex-wrap:wrap;
+    margin:0 0 48px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:12.5px;
+    color:var(--text-faint);
+  }
+  .meta-bar span b{color:var(--text-soft); font-weight:500;}
+
+  /* legend */
+  .legend{
+    display:flex; flex-wrap:wrap; justify-content:center; gap:10px 18px;
+    margin:0 0 56px;
+    padding:18px 22px;
+    background:var(--bg-panel);
+    border:1px solid var(--line-soft);
+    border-radius:14px;
+  }
+  .legend-item{
+    display:flex; align-items:center; gap:8px;
+    font-size:13px; color:var(--text-soft);
+  }
+  .legend-dot{
+    width:11px; height:11px; border-radius:50%; flex-shrink:0;
+  }
+
+  /* progress / exam countdown bar */
+  .exam-banner{
+    text-align:center;
+    margin:0 0 56px;
+    padding:18px 24px;
+    border-radius:14px;
+    background:linear-gradient(135deg, rgba(217,165,103,0.08), rgba(176,143,214,0.08));
+    border:1px solid var(--line-soft);
+  }
+  .exam-banner .label{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--text-faint); margin-bottom:6px;
+  }
+  .exam-banner .value{
+    font-family:'Lora', serif; font-weight:600; font-size:20px; color:#f3eee0;
+  }
+
+  /* Day divider */
+  .day-divider{
+    display:flex; align-items:center; gap:16px;
+    margin:64px 0 36px;
+  }
+  .day-divider:first-of-type{margin-top:0;}
+  .day-divider .line{flex:1; height:1px; background:var(--line);}
+  .day-divider .label{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12.5px; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--text-faint);
+    white-space:nowrap;
+  }
+
+  /* timeline */
+  .timeline{
+    position:relative;
+    display:grid;
+    grid-template-columns:96px 28px 1fr;
+    column-gap:0;
+    row-gap:14px;
+  }
+  .timeline::before{
+    content:"";
+    position:absolute;
+    left:110px; top:6px; bottom:6px;
+    width:2px;
+    background:var(--line);
+  }
+
+  .entry{
+    position:relative;
+    display:grid;
+    grid-template-columns:96px 28px 1fr;
+    column-gap:0;
+    grid-column:1 / -1;
+    min-width:0;
+  }
+  .entry .time-label{
+    grid-column:1;
+    align-self:start;
+    margin-top:18px;
+    padding-right:16px;
+    text-align:right;
+    font-family:'JetBrains Mono', monospace;
+    font-size:13px;
+    font-weight:500;
+    color:var(--text-main);
+    line-height:1.5;
+    white-space:nowrap;
+  }
+  .entry .time-label .end{
+    display:block;
+    color:var(--text-faint);
+    font-weight:400;
+    font-size:11.5px;
+    margin-top:2px;
+  }
+  .entry .dot{
+    grid-column:2;
+    justify-self:center;
+    align-self:start;
+    margin-top:22px;
+    width:13px; height:13px;
+    border-radius:50%;
+    border:2px solid var(--bg-deep);
+    z-index:2;
+  }
+  .entry .card{
+    grid-column:3;
+    min-width:0;
+  }
+
+  .card{
+    background:var(--bg-card);
+    border:1px solid var(--line);
+    border-left:3px solid transparent;
+    border-radius:12px;
+    padding:18px 22px;
+    transition:background .2s ease, transform .15s ease;
+  }
+  .card:hover{background:var(--bg-card-hover);}
+
+  .card-head{
+    cursor:pointer;
+    user-select:none;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+  }
+  .card-head-top{
+    display:flex; align-items:center; gap:10px;
+  }
+  .type-pill{
+    font-family:'JetBrains Mono', monospace;
+    font-size:10.5px; letter-spacing:.08em; text-transform:uppercase;
+    padding:3px 9px; border-radius:20px;
+    white-space:nowrap; flex-shrink:0;
+  }
+  .card-title{
+    font-family:'Lora', serif; font-weight:600; font-size:17px;
+    margin:0; color:var(--text-main);
+    overflow-wrap:break-word; word-break:break-word;
+    line-height:1.35;
+  }
+  .duration{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11.5px; color:var(--text-faint);
+    white-space:nowrap;
+  }
+  .chevron{
+    flex-shrink:0; width:18px; height:18px;
+    color:var(--text-faint);
+    transition:transform .2s ease;
+    margin-left:auto;
+  }
+  .card.open .chevron{transform:rotate(90deg);}
+
+  /* micro-break uses a simpler single-row head */
+  .entry.micro .card-head{
+    flex-direction:row;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+  }
+  .entry.micro .card-title{
+    font-size:13.5px; color:var(--text-soft); font-family:'Inter',sans-serif; font-weight:500;
+    flex:1 1 auto; min-width:0;
+  }
+
+  .card-body{
+    max-height:0; overflow:hidden;
+    transition:max-height .25s ease;
+  }
+  .card.open .card-body{
+    max-height:1400px;
+  }
+  .card-body-inner{
+    padding-top:14px;
+    border-top:1px solid var(--line-soft);
+    margin-top:14px;
+  }
+  .subtopic-list{
+    margin:0; padding:0; list-style:none;
+    display:grid; gap:9px;
+  }
+  .subtopic-list li{
+    font-size:14px; color:var(--text-soft);
+    padding-left:18px; position:relative;
+    line-height:1.55;
+  }
+  .subtopic-list li::before{
+    content:"";
+    position:absolute; left:0; top:8px;
+    width:6px; height:6px; border-radius:50%;
+    background:var(--text-faint);
+  }
+  .subtopic-list li b{color:var(--text-main); font-weight:600;}
+  .card-note{
+    margin-top:12px; font-size:13px; color:var(--text-faint); font-style:italic;
+  }
+
+  /* type-specific styling */
+  .entry.study .card{border-left-color:var(--c-study);}
+  .entry.study .dot{background:var(--c-study);}
+  .entry.study .type-pill{background:var(--c-study-bg); color:var(--c-study); border:1px solid var(--c-study-border);}
+
+  .entry.sleep .card{border-left-color:var(--c-sleep);}
+  .entry.sleep .dot{background:var(--c-sleep);}
+  .entry.sleep .type-pill{background:var(--c-sleep-bg); color:var(--c-sleep); border:1px solid var(--c-sleep-border);}
+
+  .entry.prayer .card{border-left-color:var(--c-prayer);}
+  .entry.prayer .dot{background:var(--c-prayer);}
+  .entry.prayer .type-pill{background:var(--c-prayer-bg); color:var(--c-prayer); border:1px solid var(--c-prayer-border);}
+
+  .entry.meal .card{border-left-color:var(--c-meal);}
+  .entry.meal .dot{background:var(--c-meal);}
+  .entry.meal .type-pill{background:var(--c-meal-bg); color:var(--c-meal); border:1px solid var(--c-meal-border);}
+
+  .entry.revision .card{border-left-color:var(--c-revision);}
+  .entry.revision .dot{background:var(--c-revision);}
+  .entry.revision .type-pill{background:var(--c-revision-bg); color:var(--c-revision); border:1px solid var(--c-revision-border);}
+
+  .entry.buffer .card{border-left-color:var(--c-buffer);}
+  .entry.buffer .dot{background:var(--c-buffer);}
+  .entry.buffer .type-pill{background:var(--c-buffer-bg); color:var(--c-buffer); border:1px solid var(--c-buffer-border);}
+
+  .entry.micro .card{
+    border-left-color:var(--c-micro);
+    padding:11px 22px;
+    background:var(--bg-panel);
+  }
+  .entry.micro .dot{background:var(--c-micro); width:9px; height:9px; margin-top:14px;}
+  .entry.micro .time-label{font-size:12px; color:var(--text-soft); margin-top:13px;}
+  .entry.micro .card-head{cursor:default;}
+  .entry.micro .card-title{font-size:13.5px; color:var(--text-soft); font-family:'Inter',sans-serif; font-weight:500;}
+  .entry.micro .type-pill{background:transparent; color:var(--c-micro); border:1px solid var(--line);}
+  .entry.micro .water-icon{margin-right:4px;}
+
+  /* footer */
+  footer{
+    text-align:center; margin-top:80px;
+    padding-top:32px; border-top:1px solid var(--line-soft);
+    color:var(--text-faint); font-size:13px;
+  }
+  footer .made-by{
+    font-family:'Lora', serif; font-style:italic; color:var(--text-soft); font-size:15px;
+    margin-bottom:6px;
+  }
+
+  @media (max-width:640px){
+    .container{padding:36px 12px 80px;}
+    h1.title{font-size:28px;}
+    .tagline{font-size:15px;}
+    .eyebrow{font-size:10.5px; letter-spacing:.14em;}
+
+    .meta-bar{gap:8px 14px; font-size:11px; margin-bottom:32px;}
+    .legend{gap:8px 12px; padding:14px 16px; margin-bottom:36px;}
+    .legend-item{font-size:12px;}
+    .exam-banner{padding:14px 16px; margin-bottom:36px;}
+    .exam-banner .value{font-size:15px; line-height:1.5;}
+
+    .day-divider{margin:44px 0 24px; gap:10px;}
+    .day-divider .label{font-size:10.5px;}
+
+    .timeline{grid-template-columns:54px 18px 1fr; row-gap:10px;}
+    .timeline::before{left:63px;}
+    .entry{grid-template-columns:54px 18px 1fr;}
+    .entry .time-label{
+      font-size:10.5px; padding-right:8px; margin-top:14px;
+    }
+    .entry .time-label .end{font-size:9.5px;}
+    .entry .dot{margin-top:18px; width:11px; height:11px;}
+    .entry.micro .dot{margin-top:11px;}
+    .entry.micro .time-label{margin-top:10px;}
+
+    .card{padding:13px 14px; border-radius:10px;}
+    .card-head-top{gap:8px;}
+    .type-pill{font-size:9.5px; padding:3px 7px;}
+    .duration{font-size:10.5px;}
+    .card-title{font-size:15px;}
+    .entry.micro .card-title{font-size:12.5px;}
+    .subtopic-list li{font-size:13px;}
+
+    #moon-wrap{
+      width:48px; height:48px;
+      top:calc(16px + env(safe-area-inset-top));
+      right:calc(16px + env(safe-area-inset-right));
+    }
+
+    footer{margin-top:56px; font-size:12px;}
+  }
+
+  @media (max-width:380px){
+    .timeline{grid-template-columns:46px 16px 1fr;}
+    .timeline::before{left:54px;}
+    .entry{grid-template-columns:46px 16px 1fr;}
+    .entry .time-label{font-size:9.5px; padding-right:6px;}
+    .entry .time-label .end{font-size:8.5px;}
+    .card{padding:11px 12px;}
+  }
+</style>
+</head>
+<body>
+
+<div id="stars"></div>
+<div id="moon-wrap">
+  <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <mask id="moonmask">
+        <rect width="100" height="100" fill="white"/>
+        <circle cx="62" cy="38" r="34" fill="black"/>
+      </mask>
+    </defs>
+    <circle cx="50" cy="50" r="40" fill="#e8dfc0" mask="url(#moonmask)"/>
+    <circle cx="38" cy="40" r="3.2" fill="#cfc4a0" opacity="0.5"/>
+    <circle cx="48" cy="60" r="2" fill="#cfc4a0" opacity="0.4"/>
+    <circle cx="30" cy="58" r="1.6" fill="#cfc4a0" opacity="0.4"/>
+  </svg>
+</div>
+
+<div class="container">
+
+  <header class="hero">
+    <p class="eyebrow">KUHS &middot; Physiology &middot; Paper 2</p>
+    <h1 class="title">Study Timeline</h1>
+    <p class="tagline">Made specially for you by Insaf</p>
+  </header>
+
+  <div class="meta-bar">
+    <span>Starts <b>Sat, 10:00 PM</b></span>
+    <span>Ends <b>Mon, 7:00 AM</b></span>
+    <span>Exam <b>Mon, 9:00 AM</b></span>
+    <span>Total study <b>~14 hrs</b></span>
+  </div>
+
+  <div class="exam-banner">
+    <div class="label">Goal</div>
+    <div class="value">Special Senses &rarr; Growth &amp; Development &rarr; Psychology &rarr; Neuropsychology &rarr; Nerve &amp; Muscle &rarr; Endocrine &rarr; Reproductive</div>
+  </div>
+
+  <div class="legend">
+    <div class="legend-item"><span class="legend-dot" style="background:var(--c-study)"></span>Study block</div>
+    <div class="legend-item"><span class="legend-dot" style="background:var(--c-sleep)"></span>Sleep / nap</div>
+    <div class="legend-item"><span class="legend-dot" style="background:var(--c-prayer)"></span>Prayer</div>
+    <div class="legend-item"><span class="legend-dot" style="background:var(--c-meal)"></span>Meal break</div>
+    <div class="legend-item"><span class="legend-dot" style="background:var(--c-buffer)"></span>Buffer / catch-up</div>
+    <div class="legend-item"><span class="legend-dot" style="background:var(--c-revision)"></span>Final revision</div>
+    <div class="legend-item"><span class="legend-dot" style="background:var(--c-micro)"></span>Micro-break (water)</div>
+  </div>
+
+  <!-- ============ DAY 1 : SATURDAY NIGHT ============ -->
+  <div class="day-divider"><span class="line"></span><span class="label">Saturday, 20 June &mdash; night</span><span class="line"></span></div>
+
+  <div class="timeline" id="timeline-1"></div>
+
+  <!-- ============ DAY 2 : SUNDAY ============ -->
+  <div class="day-divider"><span class="line"></span><span class="label">Sunday, 21 June</span><span class="line"></span></div>
+
+  <div class="timeline" id="timeline-2"></div>
+
+  <!-- ============ DAY 3 : MONDAY ============ -->
+  <div class="day-divider"><span class="line"></span><span class="label">Monday, 22 June &mdash; exam day</span><span class="line"></span></div>
+
+  <div class="timeline" id="timeline-3"></div>
+
+  <footer>
+    <p class="made-by">Made specially for you by Insaf</p>
+    <p>One block at a time. Drink water. Breathe. You know this subject.</p>
+  </footer>
+
+</div>
+
+<script>
+/* ---------- starfield ---------- */
+(function(){
+  const container = document.getElementById('stars');
+  const n = 90;
+  for(let i=0;i<n;i++){
+    const s = document.createElement('div');
+    s.className='star';
+    const size = Math.random()*2+0.6;
+    s.style.width=size+'px';
+    s.style.height=size+'px';
+    s.style.left=Math.random()*100+'%';
+    s.style.top=Math.random()*100+'%';
+    s.style.animationDelay=(Math.random()*4)+'s';
+    s.style.animationDuration=(3+Math.random()*3)+'s';
+    container.appendChild(s);
+  }
+})();
+
+/* ---------- data ---------- */
+const WATER = '<i class="water-icon">&#128167;</i>';
+
+const DAY1 = [
+  {type:'study', time:['10:00 PM','10:55 PM'], dur:'55 min', title:'Special Senses — Eye I', subtopics:[
+    '<b>Visual pathway</b> — retina to occipital cortex, optic chiasma, lesions at each level (with field defect diagrams)',
+    '<b>Refraction</b> — emmetropia, myopia, hypermetropia, astigmatism, presbyopia; correction',
+    '<b>Accommodation</b> — mechanism, near point, near reflex (triad)',
+    '<b>Visual acuity</b> — Snellen\'s chart, factors affecting acuity'
+  ], open:true},
+  {type:'micro', time:['10:55 PM','11:05 PM'], dur:'10 min', title:'Water + stretch — eyes off the page, look far away for 30 sec'},
+  {type:'study', time:['11:05 PM','12:00 AM'], dur:'55 min', title:'Special Senses — Eye II, Ear, Taste & Smell', subtopics:[
+    '<b>Photochemistry of vision</b> — rhodopsin cycle, dark adaptation, light adaptation',
+    '<b>Pupillary & light reflexes</b> — direct/consensual, Argyll Robertson pupil (clinical)',
+    '<b>Colour vision</b> — trichromatic theory, colour blindness types, Ishihara chart',
+    '<b>Visual field defects</b> — hemianopia, quadrantanopia — correlate with lesion site',
+    '<b>Hearing physiology</b> — sound conduction (air vs bone), cochlear mechanics, organ of Corti, auditory pathway',
+    '<b>Tests of hearing</b> — Rinne, Weber, audiometry; conductive vs sensorineural deafness',
+    '<b>Vestibular apparatus</b> — utricle, saccule, semicircular canals; vestibular reflexes, nystagmus',
+    '<b>Taste & Smell</b> — taste bud physiology, primary tastes, olfactory pathway'
+  ]}
+];
+
+const DAY2 = [
+  {type:'sleep', time:['12:00 AM','5:15 AM'], dur:'5 h 15 min', title:'Sleep — main block', subtopics:[
+    'Lights off. No phone scrolling — let the brain consolidate everything from tonight.'
+  ]},
+  {type:'prayer', time:['5:15 AM','5:35 AM'], dur:'20 min', title:'Fajr + duas for a good start', subtopics:[
+    'Take a moment after namaz for duas — ease, clarity, and steady focus for the day ahead.'
+  ]},
+  {type:'study', time:['5:35 AM','6:35 AM'], dur:'60 min', title:'Growth & Development', subtopics:[
+    '<b>Growth curves</b> — infancy, childhood, adolescent growth spurt; growth charts/centiles',
+    '<b>Factors affecting growth</b> — genetic, hormonal (GH, thyroid, insulin), nutritional, environmental',
+    '<b>Developmental assessment</b> — Denver Developmental Screening Test, milestones (motor, social, language)',
+    '<b>Bone age</b> — ossification centres, clinical correlation',
+    '<b>Puberty</b> — hormonal triggers (GnRH pulsatility), sequence of events in males & females',
+    '<b>Tanner staging</b> — stages for breast, pubic hair, genital development',
+    '<b>Ageing physiology</b> — physiological changes in major systems with age, theories of ageing'
+  ]},
+  {type:'micro', time:['6:35 AM','6:45 AM'], dur:'10 min', title:'Water + stretch — get some morning light if possible'},
+  {type:'study', time:['6:45 AM','7:45 AM'], dur:'60 min', title:'General Psychology I', subtopics:[
+    '<b>Learning theories</b> — classical conditioning (Pavlov), operant conditioning (Skinner), reinforcement schedules',
+    '<b>Memory</b> — types (sensory, STM, LTM), encoding, consolidation, forgetting curve',
+    '<b>Motivation</b> — Maslow\'s hierarchy, drive theory, biological vs psychological motives',
+    '<b>Emotion</b> — theories (James-Lange, Cannon-Bard, Schachter-Singer), physiological correlates'
+  ]},
+  {type:'micro', time:['7:45 AM','7:55 AM'], dur:'10 min', title:'Water + stretch'},
+  {type:'study', time:['7:55 AM','8:45 AM'], dur:'50 min', title:'General Psychology II', subtopics:[
+    '<b>Stress & coping</b> — General Adaptation Syndrome (Selye), coping mechanisms',
+    '<b>Personality theories</b> — psychoanalytic (Freud), trait theory, type theory',
+    '<b>Intelligence</b> — IQ, theories of intelligence (Spearman, Gardner), tests',
+    '<b>Defense mechanisms</b> — repression, projection, displacement, denial, sublimation — with examples'
+  ]},
+  {type:'micro', time:['8:45 AM','8:55 AM'], dur:'10 min', title:'Water + stretch'},
+  {type:'study', time:['8:55 AM','9:55 AM'], dur:'60 min', title:'Neuropsychology I', subtopics:[
+    '<b>Cerebral cortex localization</b> — motor, sensory, visual, auditory areas; Brodmann areas (key ones)',
+    '<b>Dominant vs non-dominant hemisphere</b> functions',
+    '<b>Sleep-wake cycle</b> — EEG waves (alpha, beta, theta, delta), stages of sleep (NREM/REM), sleep architecture',
+    '<b>Neural mechanisms of sleep</b> — ascending reticular activating system role'
+  ]},
+  {type:'micro', time:['9:55 AM','10:05 AM'], dur:'10 min', title:'Water + stretch'},
+  {type:'study', time:['10:05 AM','11:05 AM'], dur:'60 min', title:'Neuropsychology II', subtopics:[
+    '<b>Limbic system</b> — components, Papez circuit, role in emotion & memory',
+    '<b>Hypothalamus</b> — functional areas, role in autonomic & endocrine control, temperature regulation',
+    '<b>Reward pathway</b> — mesolimbic dopamine system, relevance to addiction',
+    '<b>Reticular activating system</b> — role in consciousness & arousal'
+  ]},
+  {type:'micro', time:['11:05 AM','11:15 AM'], dur:'10 min', title:'Water + stretch'},
+  {type:'study', time:['11:15 AM','12:15 PM'], dur:'60 min', title:'Neuropsychology III', subtopics:[
+    '<b>Speech & language areas</b> — Broca\'s, Wernicke\'s, arcuate fasciculus',
+    '<b>Aphasias</b> — expressive, receptive, conduction, global — clinical correlation',
+    '<b>Higher mental functions</b> — apraxia, agnosia, learning & memory circuits',
+    '<b>Basal ganglia</b> — components, circuits, role in movement (relevant to Parkinson\'s, Huntington\'s — brief clinical link)'
+  ]},
+  {type:'micro', time:['12:15 PM','12:25 PM'], dur:'10 min', title:'Water + stretch'},
+  {type:'study', time:['12:25 PM','1:00 PM'], dur:'35 min', title:'Neuropsychology IV', subtopics:[
+    '<b>CSF physiology</b> — formation, circulation, absorption; composition; hydrocephalus (brief)',
+    '<b>Blood-brain barrier</b> — structure, function, clinical relevance',
+    '<b>Pain pathway</b> — nociceptors, ascending pathways, gate control theory, referred pain',
+    '<b>Thalamus</b> — relay nuclei, role as sensory gateway'
+  ]},
+  {type:'meal', time:['1:00 PM','1:50 PM'], dur:'50 min', title:'Dhuhr + lunch', subtopics:[
+    'Eat properly, hydrate well — this is your biggest meal break of the day.'
+  ]},
+  {type:'study', time:['1:50 PM','2:50 PM'], dur:'60 min', title:'Nerve & Muscle Physiology I', subtopics:[
+    '<b>Resting membrane potential</b> — ionic basis, Nernst & Goldman equations (concept level)',
+    '<b>Action potential</b> — generation, propagation, all-or-none law, refractory periods',
+    '<b>Nerve conduction</b> — factors affecting velocity, myelinated vs unmyelinated fibres, nerve classification (A,B,C / Erlanger-Gasser)',
+    '<b>Neuromuscular junction</b> — structure, events of transmission, end-plate potential',
+    '<b>Synaptic transmission</b> — EPSP, IPSP, summation, neurotransmitters overview'
+  ]},
+  {type:'micro', time:['2:50 PM','3:00 PM'], dur:'10 min', title:'Water + stretch'},
+  {type:'study', time:['3:00 PM','4:00 PM'], dur:'60 min', title:'Nerve & Muscle Physiology II', subtopics:[
+    '<b>Skeletal muscle contraction</b> — sliding filament theory, excitation-contraction coupling, role of Ca2+, troponin-tropomyosin',
+    '<b>Types of muscle contraction</b> — isotonic, isometric; types of muscle fibres (Type I/II)',
+    '<b>EMG</b> — basic principle and clinical use',
+    '<b>Smooth muscle physiology</b> — types, contraction mechanism, differences from skeletal muscle',
+    '<b>Cardiac muscle physiology</b> — properties (automaticity, syncytial nature), comparison with skeletal/smooth muscle'
+  ]},
+  {type:'sleep', time:['4:00 PM','4:45 PM'], dur:'45 min', title:'Powernap', subtopics:[
+    'Set an alarm. This nap protects your focus for the long stretch ahead — don\'t skip it.'
+  ]},
+  {type:'prayer', time:['4:45 PM','5:10 PM'], dur:'25 min', title:'Asr + tea break', subtopics:[
+    'Warm tea, short walk if possible — reset before the next stretch.'
+  ]},
+  {type:'study', time:['5:10 PM','6:10 PM'], dur:'60 min', title:'Endocrine Physiology I', subtopics:[
+    '<b>Hormone classification</b> — peptide, steroid, amine; general mechanism of action (membrane vs intracellular receptors, second messengers)',
+    '<b>Hypothalamo-pituitary axis</b> — anatomical & functional relationship',
+    '<b>Anterior pituitary</b> — hormones, regulation, effects of excess/deficiency (acromegaly, dwarfism, gigantism)',
+    '<b>Posterior pituitary</b> — ADH and oxytocin — synthesis, action, regulation (SIADH, diabetes insipidus — brief)'
+  ]},
+  {type:'micro', time:['6:10 PM','6:20 PM'], dur:'10 min', title:'Water + stretch'},
+  {type:'study', time:['6:20 PM','7:00 PM'], dur:'40 min', title:'Endocrine Physiology II', subtopics:[
+    '<b>Thyroid hormones</b> — synthesis, transport, action, regulation; hyper/hypothyroidism clinical features',
+    '<b>Parathyroid & calcium homeostasis</b> — PTH, calcitonin, vitamin D interplay',
+    '<b>Adrenal cortex</b> — glucocorticoids, mineralocorticoids, sex steroids — synthesis & regulation',
+    '<b>Adrenal medulla</b> — catecholamines, fight-or-flight response'
+  ]},
+  {type:'meal', time:['7:00 PM','7:50 PM'], dur:'50 min', title:'Maghrib + dinner', subtopics:[
+    'Eat a balanced dinner — not too heavy, you have a long study night ahead.'
+  ]},
+  {type:'study', time:['7:50 PM','8:10 PM'], dur:'20 min', title:'Endocrine Physiology III', subtopics:[
+    '<b>Endocrine pancreas</b> — insulin & glucagon synthesis, action, regulation; diabetes mellitus physiology (brief)',
+    '<b>Pineal gland</b> — melatonin, circadian rhythm regulation'
+  ]},
+  {type:'study', time:['8:10 PM','9:10 PM'], dur:'60 min', title:'Reproductive Physiology I — Male', subtopics:[
+    '<b>Male reproductive physiology</b> — testicular structure, functions of Sertoli & Leydig cells',
+    '<b>Spermatogenesis</b> — stages, hormonal control (HPG axis), duration',
+    '<b>Hormonal control of testis</b> — testosterone synthesis, actions, feedback regulation',
+    '<b>Semen analysis</b> — basic parameters (brief, clinical relevance)'
+  ]},
+  {type:'micro', time:['9:10 PM','9:20 PM'], dur:'10 min', title:'Water + stretch'},
+  {type:'study', time:['9:20 PM','10:10 PM'], dur:'50 min', title:'Reproductive Physiology II — Female', subtopics:[
+    '<b>Female reproductive physiology</b> — ovarian cycle (follicular, ovulation, luteal phases)',
+    '<b>Menstrual cycle</b> — hormonal correlation with ovarian & uterine cycles, HPG axis feedback loops',
+    '<b>Pregnancy</b> — hormonal changes, role of hCG, placental hormones',
+    '<b>Lactation</b> — prolactin & oxytocin physiology, let-down reflex'
+  ]},
+  {type:'prayer', time:['10:10 PM','10:30 PM'], dur:'20 min', title:'Isha', subtopics:[
+    'A short, calm pause before the final study stretch of the day.'
+  ]},
+  {type:'study', time:['10:30 PM','11:10 PM'], dur:'40 min', title:'Reproductive Physiology III', subtopics:[
+    '<b>Parturition</b> — initiating factors, hormonal cascade, stages of labour (physiology)',
+    '<b>Lactation hormones</b> recap — recap link with pituitary block',
+    '<b>Contraception physiology</b> — mechanisms of hormonal & barrier methods (brief)'
+  ]},
+  {type:'micro', time:['11:10 PM','11:20 PM'], dur:'10 min', title:'Water + stretch'},
+  {type:'buffer', time:['11:20 PM','12:20 AM'], dur:'60 min', title:'Buffer / catch-up hour', subtopics:[
+    'Use this hour to revisit anything that still feels shaky from today — re-read a tricky diagram, redo a flowchart from memory, or get a head start on tomorrow\'s recall.',
+    'If you\'re genuinely on top of everything, it\'s fine to ease off here and rest your eyes a little early.'
+  ]},
+  {type:'micro', time:['12:20 AM','12:30 AM'], dur:'10 min', title:'Water + stretch'},
+];
+
+const DAY3 = [
+  {type:'buffer', time:['12:30 AM','1:30 AM'], dur:'60 min', title:'Buffer / catch-up hour', subtopics:[
+    'Same as before — fill any gaps, or wind down gently if you\'re ahead of schedule.',
+    'Stop screens 10-15 min before bed if you can — let your eyes and mind settle.'
+  ]},
+  {type:'sleep', time:['1:30 AM','5:30 AM'], dur:'4 h', title:'Sleep — final block before exam', subtopics:[
+    'This is your last proper sleep before the paper. Protect it — no late scrolling.'
+  ]},
+  {type:'prayer', time:['5:30 AM','5:50 AM'], dur:'20 min', title:'Fajr + duas', subtopics:[
+    'Exam day. Take this prayer slowly — steady your mind before the final revision push.'
+  ]},
+  {type:'revision', time:['5:50 AM','6:50 AM'], dur:'60 min', title:'Final revision — all 7 systems', subtopics:[
+    '<b>Special Senses</b> — visual pathway diagram, pupillary reflex, hearing pathway, vestibular reflexes',
+    '<b>Growth & Development</b> — growth chart key points, Tanner staging summary',
+    '<b>General Psychology</b> — learning theories, defense mechanisms list',
+    '<b>Neuropsychology</b> — cortex localization map, limbic system circuit, aphasia table',
+    '<b>Nerve & Muscle</b> — action potential graph, sliding filament steps, NMJ events',
+    '<b>Endocrine</b> — hormone table (source, action, regulation) for each gland',
+    '<b>Reproductive</b> — HPG axis diagram, menstrual cycle hormone graph, parturition cascade',
+    'Focus only on flowcharts, named reflexes, and clinical one-liners — this is recall, not new learning.'
+  ]},
+  {type:'micro', time:['6:50 AM','7:00 AM'], dur:'10 min', title:'Final water + breathe — you\'ve got this'},
+];
+
+/* ---------- render ---------- */
+function iconFor(type){
+  const icons = {
+    study: '<i class="ti">&#128214;</i>',
+    sleep: '<i class="ti">&#127769;</i>',
+    prayer: '<i class="ti">&#128156;</i>',
+    meal: '<i class="ti">&#127869;</i>',
+    revision: '<i class="ti">&#10024;</i>',
+    buffer: '<i class="ti">&#9203;</i>',
+    micro: '&#128167;'
+  };
+  return icons[type] || '';
+}
+
+const labelFor = {
+  study: 'Study', sleep: 'Sleep', prayer: 'Prayer', meal: 'Meal',
+  revision: 'Revision', buffer: 'Buffer', micro: 'Break'
+};
+
+function renderTimeline(containerId, entries){
+  const el = document.getElementById(containerId);
+  entries.forEach((e, idx) => {
+    const div = document.createElement('div');
+    div.className = 'entry ' + e.type + (e.open ? ' card open' : '');
+    if(e.type === 'micro'){
+      div.innerHTML = `
+        <div class="time-label">${e.time[0]}</div>
+        <div class="dot"></div>
+        <div class="card">
+          <div class="card-head">
+            <p class="card-title">${WATER} ${e.title}</p>
+            <span class="duration">${e.dur}</span>
+          </div>
+        </div>
+      `;
+    } else {
+      const hasBody = e.subtopics && e.subtopics.length;
+      const cardClasses = 'card' + (e.open ? ' open' : '');
+      div.innerHTML = `
+        <div class="time-label">${e.time[0]}<span class="end">${e.time[1]}</span></div>
+        <div class="dot"></div>
+        <div class="${cardClasses}">
+          <div class="card-head" ${hasBody ? 'onclick="this.parentElement.classList.toggle(\'open\')"' : ''}>
+            <div class="card-head-top">
+              <span class="type-pill">${labelFor[e.type]}</span>
+              <span class="duration">${e.dur}</span>
+              ${hasBody ? '<svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>' : ''}
+            </div>
+            <p class="card-title">${e.title}</p>
+          </div>
+          ${hasBody ? `
+          <div class="card-body">
+            <div class="card-body-inner">
+              <ul class="subtopic-list">
+                ${e.subtopics.map(s => `<li>${s}</li>`).join('')}
+              </ul>
+            </div>
+          </div>` : ''}
+        </div>
+      `;
+    }
+    el.appendChild(div);
+  });
+}
+
+renderTimeline('timeline-1', DAY1);
+renderTimeline('timeline-2', DAY2);
+renderTimeline('timeline-3', DAY3);
+
+if('serviceWorker' in navigator){
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+</script>
+
+</body>
+</html>
